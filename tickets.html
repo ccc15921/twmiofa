@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261127g">
+  <link rel="stylesheet" href="css/style.css?v=20261127h">
 </head>
 <body>
   <header class="site-header">
@@ -81,6 +81,13 @@
               </select>
             </label>
           </div>
+          <label class="field"><span class="field-label" data-i18n="f.platform">購票平台</span>
+            <select id="f-plat" required>
+              <option value="" data-i18n="f.pick">請選擇</option>
+              <option value="zaiko" data-i18n="plat.zaiko">ZAIKO</option>
+              <option value="lawson" data-i18n="plat.lawson">Lawson</option>
+            </select>
+          </label>
         </fieldset>
         <fieldset class="tk-group" id="grp-want">
           <legend id="lg-want">我想換的票</legend>
@@ -102,6 +109,13 @@
               </select>
             </label>
           </div>
+          <label class="field"><span class="field-label" data-i18n="f.platform">購票平台</span>
+            <select id="f-wplat" required>
+              <option value="" data-i18n="f.pick">請選擇</option>
+              <option value="zaiko" data-i18n="plat.zaiko">ZAIKO</option>
+              <option value="lawson" data-i18n="plat.lawson">Lawson</option>
+            </select>
+          </label>
         </fieldset>
         <div class="field-pair">
           <label class="field"><span class="field-label" data-i18n="f.qty">張數</span>
@@ -180,7 +194,7 @@
 
   <script src="js/vendor/supabase.js"></script>
   <script src="js/cloud.js?v=20261027a"></script>
-  <script src="js/tickets.js?v=20261127g"></script>
+  <script src="js/tickets.js?v=20261127h"></script>
   <script src="js/totop.js"></script>
 </body>
 </html>

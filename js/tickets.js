@@ -7,10 +7,11 @@
 
   const LANG_KEY = 'mio-ledger-lang';
   const THEME_KEY = 'mio-ledger-theme';
-  const COLS_PUBLIC = 'id,user_id,kind,nickname,session,seat,want_session,want_seat,qty,note,status,hidden,created_at,updated_at';
+  const COLS_PUBLIC = 'id,user_id,kind,nickname,session,seat,platform,want_session,want_seat,want_platform,qty,note,status,hidden,created_at,updated_at';
   const KINDS = ['exchange', 'give', 'want'];
   const SESSIONS = ['Day1', 'Day2'];
   const ZONES = ['SS', 'S', 'A', 'B'];
+  const PLATFORMS = ['zaiko', 'lawson'];
 
   const I18N = {
     'zh-Hant': {
@@ -22,7 +23,7 @@
       'form.title': '我要投稿', 'form.edit': '修改我的投稿',
       'form.needLogin': '投稿需要先用 Google 登入。', 'form.loginHint': '請點右上角的「Google 登入」。',
       'form.warn': '請勿張貼身分證、完整票號、QR Code 等個人或票券敏感資料。聯絡方式只有登入的人看得到。',
-      'f.kind': '類型', 'f.nick': '暱稱（最多 24 字）', 'f.session': '場次', 'f.seat': '座位區域', 'f.pick': '請選擇',
+      'f.kind': '類型', 'f.nick': '暱稱（最多 24 字）', 'f.session': '場次', 'f.seat': '座位區域', 'f.pick': '請選擇', 'f.platform': '購票平台', 'plat.zaiko': 'ZAIKO', 'plat.lawson': 'Lawson',
       'f.qty': '張數', 'f.contact': '聯絡方式（僅登入者看得到）', 'f.note': '備註（最多 300 字）',
       'lg.have.exchange': '我有的票', 'lg.have.give': '我要讓出的票', 'lg.want.exchange': '我想換的票', 'lg.want.want': '我想徵的票',
       zone: z => `${z} 區`,
@@ -59,7 +60,7 @@
       'form.title': '投稿する', 'form.edit': '投稿を修正する',
       'form.needLogin': '投稿するには Google でログインしてください。', 'form.loginHint': '右上の「Google でログイン」を押してください。',
       'form.warn': '身分証、チケット番号の全文、QR コードなどの個人情報・チケットの機微情報は書き込まないでください。連絡先はログインした人にだけ表示されます。',
-      'f.kind': '種類', 'f.nick': 'ニックネーム（24文字まで）', 'f.session': '公演日', 'f.seat': '座席エリア', 'f.pick': '選択してください',
+      'f.kind': '種類', 'f.nick': 'ニックネーム（24文字まで）', 'f.session': '公演日', 'f.seat': '座席エリア', 'f.pick': '選択してください', 'f.platform': '購入プラットフォーム', 'plat.zaiko': 'ZAIKO', 'plat.lawson': 'ローソンチケット',
       'f.qty': '枚数', 'f.contact': '連絡先（ログインした人にだけ表示）', 'f.note': '備考（300文字まで）',
       'lg.have.exchange': '持っているチケット', 'lg.have.give': '譲るチケット', 'lg.want.exchange': '交換したいチケット', 'lg.want.want': '探しているチケット',
       zone: z => `${z}席`,
@@ -124,12 +125,13 @@
 
   function cardHtml(p) {
     const mine = state.user && p.user_id === state.user.id;
-    const tk = (s, z) => `${esc(s)}<span class="zone">${esc(t('zone', z))}</span>`;
+    const tk = (s, z, pl) => `${esc(s)}<span class="zone">${esc(t('zone', z))}</span>`
+      + (PLATFORMS.includes(pl) ? `<span class="zone plat">${esc(t('plat.' + pl))}</span>` : '');
     const rows = [
-      p.kind === 'exchange' ? ['card.have', tk(p.session, p.seat)] : null,
-      p.kind === 'exchange' ? ['card.wantEx', tk(p.want_session, p.want_seat)] : null,
-      p.kind === 'give' ? ['card.give', tk(p.session, p.seat)] : null,
-      p.kind === 'want' ? ['card.wantOnly', tk(p.want_session, p.want_seat)] : null,
+      p.kind === 'exchange' ? ['card.have', tk(p.session, p.seat, p.platform)] : null,
+      p.kind === 'exchange' ? ['card.wantEx', tk(p.want_session, p.want_seat, p.want_platform)] : null,
+      p.kind === 'give' ? ['card.give', tk(p.session, p.seat, p.platform)] : null,
+      p.kind === 'want' ? ['card.wantOnly', tk(p.want_session, p.want_seat, p.want_platform)] : null,
       ['card.qty', esc(t('card.qtyv', p.qty))],
     ].filter(Boolean).map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>`).join('');
     const contact = state.user
@@ -199,8 +201,8 @@
     const hasHave = k === 'exchange' || k === 'give', hasWant = k === 'exchange' || k === 'want';
     $('#grp-have').hidden = !hasHave;
     $('#grp-want').hidden = !hasWant;
-    ['#f-session', '#f-seat'].forEach(s => { $(s).disabled = !hasHave; });
-    ['#f-wsession', '#f-wseat'].forEach(s => { $(s).disabled = !hasWant; });
+    ['#f-session', '#f-seat', '#f-plat'].forEach(s => { $(s).disabled = !hasHave; });
+    ['#f-wsession', '#f-wseat', '#f-wplat'].forEach(s => { $(s).disabled = !hasWant; });
     if (hasHave) $('#lg-have').textContent = t('lg.have.' + k);
     if (hasWant) $('#lg-want').textContent = t('lg.want.' + k);
   }
@@ -233,7 +235,8 @@
     $('#f-kind').value = p.kind; $('#f-nick').value = p.nickname;
     syncKind();
     $('#f-session').value = p.session || ''; $('#f-seat').value = p.seat || '';
-    $('#f-wsession').value = p.want_session || ''; $('#f-wseat').value = p.want_seat || '';
+    $('#f-plat').value = p.platform || '';
+    $('#f-wsession').value = p.want_session || ''; $('#f-wseat').value = p.want_seat || ''; $('#f-wplat').value = p.want_platform || '';
     $('#f-qty').value = String(p.qty);
     $('#f-contact').value = p.contact || ''; $('#f-note').value = p.note || '';
     $('#tk-form-title').textContent = t('form.edit');
@@ -252,15 +255,17 @@
       nickname: $('#f-nick').value.trim(),
       session: hasHave ? $('#f-session').value : '',
       seat: hasHave ? $('#f-seat').value : '',
+      platform: hasHave ? $('#f-plat').value : '',
       want_session: hasWant ? $('#f-wsession').value : '',
       want_seat: hasWant ? $('#f-wseat').value : '',
+      want_platform: hasWant ? $('#f-wplat').value : '',
       qty: Number($('#f-qty').value) || 1,
       contact: $('#f-contact').value.trim(),
       note: $('#f-note').value.trim(),
     };
     if (!KINDS.includes(kind) || !row.nickname || !row.contact) return;
-    if (hasHave && (!SESSIONS.includes(row.session) || !ZONES.includes(row.seat))) return;
-    if (hasWant && (!SESSIONS.includes(row.want_session) || !ZONES.includes(row.want_seat))) return;
+    if (hasHave && (!SESSIONS.includes(row.session) || !ZONES.includes(row.seat) || !PLATFORMS.includes(row.platform))) return;
+    if (hasWant && (!SESSIONS.includes(row.want_session) || !ZONES.includes(row.want_seat) || !PLATFORMS.includes(row.want_platform))) return;
     const btn = $('#tk-submit');
     btn.disabled = true; msg(t('saving'));
     const editing = state.editing;

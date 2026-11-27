@@ -20,12 +20,13 @@
   }
 
   function cardHtml(p) {
-    const tk = (s, z) => `${s} ${z} 區`;
+    const PLAT = { zaiko: 'ZAIKO', lawson: 'Lawson' };
+    const tk = (s, z, pl) => `${s} ${z} 區 ${PLAT[pl] || ''}`.trim();
     const info = [
-      p.kind === 'exchange' ? ['我有的票', tk(p.session, p.seat)] : null,
-      p.kind === 'exchange' ? ['想換的票', tk(p.want_session, p.want_seat)] : null,
-      p.kind === 'give' ? ['讓出的票', tk(p.session, p.seat)] : null,
-      p.kind === 'want' ? ['徵求的票', tk(p.want_session, p.want_seat)] : null,
+      p.kind === 'exchange' ? ['我有的票', tk(p.session, p.seat, p.platform)] : null,
+      p.kind === 'exchange' ? ['想換的票', tk(p.want_session, p.want_seat, p.want_platform)] : null,
+      p.kind === 'give' ? ['讓出的票', tk(p.session, p.seat, p.platform)] : null,
+      p.kind === 'want' ? ['徵求的票', tk(p.want_session, p.want_seat, p.want_platform)] : null,
       ['張數', p.qty + ' 張'], ['聯絡方式', p.contact]]
       .filter(Boolean).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     const reports = (p.reports || []).map(r =>

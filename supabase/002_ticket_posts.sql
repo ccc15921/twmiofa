@@ -19,8 +19,10 @@ create table if not exists public.ticket_posts (
   nickname   text        not null check (char_length(nickname) between 1 and 24),
   session    text        not null default '',   -- 我有的票：場次 Day1 / Day2（換票、讓票用）
   seat       text        not null default '',   -- 我有的票：區域 SS / S / A / B
+  platform   text        not null default '',   -- 我有的票：購票平台 zaiko / lawson
   want_session text      not null default '',   -- 我想要的票：場次（換票、徵票用）
   want_seat  text        not null default '',   -- 我想要的票：區域
+  want_platform text     not null default '',   -- 我想要的票：購票平台
   qty       smallint    not null default 1 check (qty between 1 and 10),
   note       text        not null default '' check (char_length(note) <= 300),
   contact    text        not null check (char_length(contact) between 1 and 100), -- 聯絡方式（僅登入者可見）
@@ -35,6 +37,8 @@ alter table public.ticket_posts add column if not exists hidden boolean not null
 -- 舊版（場次、座位為自由輸入）升級：加入想要的票欄位，並改成固定選項
 alter table public.ticket_posts add column if not exists want_session text not null default '';
 alter table public.ticket_posts add column if not exists want_seat text not null default '';
+alter table public.ticket_posts add column if not exists platform text not null default '';
+alter table public.ticket_posts add column if not exists want_platform text not null default '';
 
 -- 固定選項與各類型必填欄位。用 not valid：只檢查新資料，不會因為舊的自由輸入資料而失敗。
 alter table public.ticket_posts drop constraint if exists ticket_posts_session_check;
@@ -43,9 +47,10 @@ alter table public.ticket_posts drop constraint if exists ticket_posts_tickets_c
 alter table public.ticket_posts add constraint ticket_posts_tickets_check check (
   session in ('', 'Day1', 'Day2') and want_session in ('', 'Day1', 'Day2')
   and seat in ('', 'SS', 'S', 'A', 'B') and want_seat in ('', 'SS', 'S', 'A', 'B')
+  and platform in ('', 'zaiko', 'lawson') and want_platform in ('', 'zaiko', 'lawson')
   -- 換票、讓票：要有「我有的票」；換票、徵票：要有「我想要的票」
-  and (kind = 'want' or (session <> '' and seat <> ''))
-  and (kind = 'give' or (want_session <> '' and want_seat <> ''))
+  and (kind = 'want' or (session <> '' and seat <> '' and platform <> ''))
+  and (kind = 'give' or (want_session <> '' and want_seat <> '' and want_platform <> ''))
 ) not valid;
 
 create index if not exists ticket_posts_created_idx on public.ticket_posts (created_at desc);
@@ -72,11 +77,11 @@ alter table public.ticket_posts enable row level security;
 
 -- 權限：未登入只能讀「不含 contact」的欄位；登入者可讀全部、寫自己的（hidden 不能自己改）
 revoke all on public.ticket_posts from anon, authenticated;
-grant select (id, user_id, kind, nickname, session, seat, want_session, want_seat, qty, note, status, hidden, created_at, updated_at)
+grant select (id, user_id, kind, nickname, session, seat, platform, want_session, want_seat, want_platform, qty, note, status, hidden, created_at, updated_at)
   on public.ticket_posts to anon;
 grant select on public.ticket_posts to authenticated;
-grant insert (kind, nickname, session, seat, want_session, want_seat, qty, note, contact, status) on public.ticket_posts to authenticated;
-grant update (kind, nickname, session, seat, want_session, want_seat, qty, note, contact, status) on public.ticket_posts to authenticated;
+grant insert (kind, nickname, session, seat, platform, want_session, want_seat, want_platform, qty, note, contact, status) on public.ticket_posts to authenticated;
+grant update (kind, nickname, session, seat, platform, want_session, want_seat, want_platform, qty, note, contact, status) on public.ticket_posts to authenticated;
 grant delete on public.ticket_posts to authenticated;
 
 drop policy if exists ticket_posts_select_all on public.ticket_posts;

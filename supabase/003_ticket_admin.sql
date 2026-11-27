@@ -32,7 +32,7 @@ begin
     from (
       select jsonb_build_object(
         'id', p.id, 'kind', p.kind, 'nickname', p.nickname, 'session', p.session, 'seat', p.seat,
-        'want_session', p.want_session, 'want_seat', p.want_seat, 'qty', p.qty, 'note', p.note, 'contact', p.contact, 'status', p.status, 'hidden', p.hidden,
+        'platform', p.platform, 'want_session', p.want_session, 'want_seat', p.want_seat, 'want_platform', p.want_platform, 'qty', p.qty, 'note', p.note, 'contact', p.contact, 'status', p.status, 'hidden', p.hidden,
         'created_at', p.created_at, 'report_count', count(r.id), 'last_report', max(r.created_at),
         'reports', jsonb_agg(jsonb_build_object('reason', r.reason, 'detail', r.detail, 'at', r.created_at) order by r.created_at)
       ) as x
