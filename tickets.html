@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261127f">
+  <link rel="stylesheet" href="css/style.css?v=20261127g">
 </head>
 <body>
   <header class="site-header">
@@ -41,8 +41,9 @@
   </header>
 
   <main class="tkpage">
-    <section class="tk-form-wrap" aria-labelledby="tk-form-title">
-      <h2 class="log-h" id="tk-form-title" data-i18n="form.title">我要投稿</h2>
+    <dialog id="post-dlg" class="dlg tk-dlg" aria-labelledby="tk-form-title">
+      <form method="dialog"><button class="lb-close" aria-label="×">×</button></form>
+      <h2 id="tk-form-title" data-i18n="form.title">我要投稿</h2>
       <div id="tk-login" class="state" hidden>
         <p data-i18n="form.needLogin"></p>
         <p class="set-note" data-i18n="form.loginHint"></p>
@@ -116,15 +117,19 @@
         </label>
         <p class="dlg-msg" id="tk-msg" hidden></p>
         <div class="del-actions">
-          <button type="button" class="btn ghost" id="tk-cancel" data-i18n="btn.cancelEdit" hidden>取消編輯</button>
+          <button type="button" class="btn ghost" id="tk-cancel" data-i18n="btn.cancelEdit">取消</button>
           <button type="submit" class="btn" id="tk-submit" data-i18n="btn.post">送出投稿</button>
         </div>
         <p class="set-note" data-i18n="form.warn"></p>
       </form>
-    </section>
+    </dialog>
 
     <section aria-labelledby="tk-list-title">
-      <h2 class="log-h" id="tk-list-title"><span data-i18n="list.title">投稿列表</span> <span class="log-count" id="tk-count"></span></h2>
+      <div class="tk-listhead">
+        <h2 class="log-h" id="tk-list-title"><span data-i18n="list.title">投稿列表</span> <span class="log-count" id="tk-count"></span></h2>
+        <button type="button" class="btn tk-open" id="tk-open" data-i18n="btn.open">＋ 我要投稿</button>
+      </div>
+      <p class="dlg-msg" id="tk-toast" role="status" hidden></p>
       <div class="chips" id="tk-filter" role="group">
         <button type="button" data-v="all" class="on" data-i18n="chip.all">全部</button>
         <button type="button" data-v="exchange" data-i18n="kind.exchange">換票</button>
@@ -175,7 +180,7 @@
 
   <script src="js/vendor/supabase.js"></script>
   <script src="js/cloud.js?v=20261027a"></script>
-  <script src="js/tickets.js?v=20261127f"></script>
+  <script src="js/tickets.js?v=20261127g"></script>
   <script src="js/totop.js"></script>
 </body>
 </html>

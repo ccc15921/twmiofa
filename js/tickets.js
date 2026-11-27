@@ -28,7 +28,7 @@
       zone: z => `${z} 區`,
       'f.contact.ph': '例：X @xxxx／LINE ID／Discord',
       'kind.exchange': '換票', 'kind.give': '讓票', 'kind.want': '徵票',
-      'btn.post': '送出投稿', 'btn.save': '儲存修改', 'btn.cancelEdit': '取消編輯',
+      'btn.post': '送出投稿', 'btn.save': '儲存修改', 'btn.cancelEdit': '取消', 'btn.open': '＋ 我要投稿',
       'list.title': '投稿列表', 'chip.all': '全部', 'chip.mine': '我的投稿',
       count: n => `（${n} 篇）`,
       loading: '讀取中…', failed: '讀取失敗，請稍後再試。', retry: '重新讀取', empty: '目前還沒有投稿。',
@@ -65,7 +65,7 @@
       zone: z => `${z}席`,
       'f.contact.ph': '例：X @xxxx／LINE ID／Discord',
       'kind.exchange': '交換', 'kind.give': '譲渡', 'kind.want': '募集',
-      'btn.post': '投稿する', 'btn.save': '修正を保存', 'btn.cancelEdit': '編集をやめる',
+      'btn.post': '投稿する', 'btn.save': '修正を保存', 'btn.cancelEdit': 'キャンセル', 'btn.open': '＋ 投稿する',
       'list.title': '投稿一覧', 'chip.all': 'すべて', 'chip.mine': '自分の投稿',
       count: n => `（${n} 件）`,
       loading: '読み込み中…', failed: '読み込みに失敗しました。しばらくしてからお試しください。', retry: '再読み込み', empty: 'まだ投稿がありません。',
@@ -209,10 +209,22 @@
     $('#tk-form').reset();
     $('#f-qty').value = '1';
     syncKind();
-    $('#tk-cancel').hidden = true;
+    $('#f-nick').value = lastNick;      // 暱稱記起來，下次投稿不用重打
     $('#tk-form-title').textContent = t('form.title');
     $('#tk-submit').textContent = t('btn.post');
     msg('');
+  }
+  let lastNick = '';
+  const dlg = () => $('#post-dlg');
+  function toast(text) {
+    const el = $('#tk-toast');
+    el.textContent = text; el.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { el.hidden = true; }, 4000);
+  }
+  function openPost() {
+    resetForm();
+    dlg().showModal();
   }
   function startEdit(id) {
     const p = state.posts.find(x => x.id === id);
@@ -224,12 +236,10 @@
     $('#f-wsession').value = p.want_session || ''; $('#f-wseat').value = p.want_seat || '';
     $('#f-qty').value = String(p.qty);
     $('#f-contact').value = p.contact || ''; $('#f-note').value = p.note || '';
-    $('#tk-cancel').hidden = false;
     $('#tk-form-title').textContent = t('form.edit');
     $('#tk-submit').textContent = t('btn.save');
     msg('');
-    $('#tk-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    $('#f-kind').focus({ preventScroll: true });
+    if (!dlg().open) dlg().showModal();
   }
 
   async function submit(e) {
@@ -264,11 +274,9 @@
       msg(/limit reached/i.test(error.message || '') ? t('limit.reached') : t('save.failed'), true);
       return;
     }
-    const nick = row.nickname;
-    resetForm();
-    $('#f-nick').value = nick;          // 暱稱記起來，下次投稿不用重打
-    msg(editing ? t('saved') : t('posted'));
-    setTimeout(() => { if (!state.editing) msg(''); }, 3000);
+    lastNick = row.nickname;
+    dlg().close();                      // close 事件會清空表單
+    toast(editing ? t('saved') : t('posted'));
     await load();
   }
 
@@ -382,7 +390,9 @@
   $('#btn-theme').addEventListener('click', toggleTheme);
   $('#tk-form').addEventListener('submit', submit);
   $('#f-kind').addEventListener('change', syncKind);
-  $('#tk-cancel').addEventListener('click', resetForm);
+  $('#tk-cancel').addEventListener('click', () => dlg().close());
+  $('#tk-open').addEventListener('click', openPost);
+  dlg().addEventListener('close', resetForm);
   $('#tk-list').addEventListener('click', onListClick);
   $('#rp-send').addEventListener('click', sendReport);
   $('#rp-cancel').addEventListener('click', () => $('#report-dlg').close());

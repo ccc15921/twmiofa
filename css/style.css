@@ -718,6 +718,15 @@ a.rk-name:hover { color: var(--accent-text); }
 .tk-contact b { margin-right: 8px; color: var(--ink-soft); }
 .tk-tools { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .tkpage .tag.tk-mine { background: var(--green-soft); }
+.tk-listhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.tk-listhead .log-h { margin: 0; }
+.tk-open { padding: 9px 20px; font-size: .95rem; }
+#tk-toast { margin: 0 0 12px; }
+dialog.tk-dlg { width: min(94vw, 600px); max-height: 92vh; overflow-y: auto; }
+dialog.tk-dlg .card-form { padding: 0; border: 0; box-shadow: none; background: transparent; }
+dialog.tk-dlg .tk-group legend { font-size: .95rem; }
+dialog.tk-dlg .state { background: var(--pink-faint); border-radius: var(--radius); padding: 24px 16px; text-align: center; }
+dialog.tk-dlg .state p { margin: 4px 0; }
 .tk-day-filter { margin-bottom: 14px; }
 .tk-group { margin: 0; padding: 12px 14px 14px; border: 1.5px solid var(--line); border-radius: 14px; min-width: 0; display: grid; gap: 10px; }
 .tk-group[hidden] { display: none; }
