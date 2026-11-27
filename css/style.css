@@ -683,3 +683,55 @@ a.rk-name:hover { color: var(--accent-text); }
   --pink-soft: var(--green-soft);
   --pink-faint: var(--green-faint);
 }
+
+/* ---------- 票務交流區（tickets.html） ---------- */
+.tkpage { max-width: 960px; margin: 0 auto; padding: 8px 16px 48px; display: grid; gap: 32px; }
+.card-form textarea {
+  width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 12px; resize: vertical;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; outline: none;
+}
+.card-form textarea:focus { border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+.field select { max-width: 100%; }
+.tk-form-wrap .state { background: var(--pink-faint); border-radius: var(--radius); padding: 24px 16px; }
+.tk-form-wrap .state p { margin: 4px 0; }
+#tk-filter { margin-bottom: 14px; }
+.tk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; align-items: start; }
+.tk-list > .state, .tk-list > div.state { grid-column: 1 / -1; }
+.tk-card {
+  display: grid; gap: 8px; padding: 14px; background: var(--card); border: 1.5px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0;
+}
+.tk-card.mine { border-color: var(--pink); }
+.tk-card.done { opacity: .6; }
+.tk-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tk-date { margin-left: auto; font-size: .75rem; color: var(--ink-soft); }
+.tk-kind.exchange { background: var(--green); color: #fff; }
+.tk-kind.give { background: var(--pink-bright); color: #fff; }
+.tk-kind.want { background: transparent; color: var(--accent-text); border: 1px solid var(--green); }
+.tk-nick { margin: 0; font-family: var(--font-round); font-weight: 800; font-size: 1.05rem; color: var(--accent-text); overflow-wrap: anywhere; }
+.tk-info { margin: 0; display: grid; gap: 4px; font-size: .88rem; }
+.tk-info div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 8px; }
+.tk-info dt { color: var(--ink-soft); font-weight: 700; }
+.tk-info dd { margin: 0; overflow-wrap: anywhere; }
+.tk-note { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--pink-faint); font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tk-contact { margin: 0; font-size: .88rem; overflow-wrap: anywhere; }
+.tk-contact b { margin-right: 8px; color: var(--ink-soft); }
+.tk-tools { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.tkpage .tag.tk-mine { background: var(--green-soft); }
+.tk-day-filter { margin-bottom: 14px; }
+.tk-group { margin: 0; padding: 12px 14px 14px; border: 1.5px solid var(--line); border-radius: 14px; min-width: 0; display: grid; gap: 10px; }
+.tk-group[hidden] { display: none; }
+.tk-group legend { padding: 0 8px; font-family: var(--font-round); font-weight: 800; color: var(--accent-text); }
+.tk-info dd .zone { display: inline-block; padding: 0 8px; margin-left: 4px; border-radius: 999px; background: var(--pink-soft); color: var(--accent-text); font-weight: 800; font-size: .8rem; }
+.tk-rule { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--pink-faint); font-size: .85rem; font-weight: 700; color: var(--accent-text); }
+.tk-card.hidden-post { border-style: dashed; opacity: .7; }
+.tk-report-row { display: flex; justify-content: flex-end; }
+.tk-reported { font-size: .72rem; color: var(--ink-soft); }
+.ad-reports { list-style: none; margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--pink-faint); font-size: .82rem; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.adpage .tk-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+dialog.dlg textarea {
+  width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 12px; resize: vertical;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
+}
+dialog.dlg .field { margin: 10px 0; }
+dialog.dlg .field select { width: 100%; padding: 10px 14px; border-radius: 12px; }
